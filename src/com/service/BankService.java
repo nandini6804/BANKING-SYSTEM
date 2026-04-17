@@ -10,7 +10,7 @@ public class BankService {
     UserDAO dao = new UserDAO();
     TransactionDAO tdao = new TransactionDAO();
 
-    // 💰 Deposit (with transaction logging)
+    //  Deposit (with transaction logging)
     public void deposit(int userId, double amount) throws Exception {
 
         user user = dao.getUser(userId);
@@ -23,13 +23,13 @@ public class BankService {
 
         dao.updateBalance(userId, newBalance);
 
-        // ✅ Save transaction
+        //  Save transaction
         tdao.addTransaction(userId, "DEPOSIT", amount);
 
         System.out.println(" Your Deposit Amount Successfully Added");
     }
 
-    // 💸 Withdraw (with transaction logging)
+    //  Withdraw (with transaction logging)
     public void withdraw(int userId, double amount) throws Exception {
 
         user user = dao.getUser(userId);
@@ -46,7 +46,7 @@ public class BankService {
 
         dao.updateBalance(userId, newBalance);
 
-        // ✅ Save transaction
+        //  Save transaction
         tdao.addTransaction(userId, "WITHDRAW", amount);
 
         System.out.println(" Congrats.....Withdrawal Successful ");
@@ -58,7 +58,7 @@ public class BankService {
         try {
             con = com.bank.util.DBConnection.getConnection();
 
-            // 🔥 Start transaction
+            //  Start transaction
             con.setAutoCommit(false);
 
             user fromUser = dao.getUser(fromId);
@@ -72,26 +72,26 @@ public class BankService {
                 throw new InsufficientBalanceException("Low Balance");
             }
 
-            // 💸 Deduct from sender
+            //  Deduct from sender
             double fromNewBalance = fromUser.getBalance() - amount;
             dao.updateBalance(fromId, fromNewBalance);
 
-            // 💰 Add to receiver
+            //  Add to receiver
             double toNewBalance = toUser.getBalance() + amount;
             dao.updateBalance(toId, toNewBalance);
 
-            // 🧾 Store transaction (optional but recommended)
+            //  Store transaction (optional but recommended)
             tdao.addTransaction(fromId, "TRANSFER_OUT", amount);
             tdao.addTransaction(toId, "TRANSFER_IN", amount);
 
-            // ✅ SUCCESS
+            
             con.commit();
             System.out.println(" Congrats Amount is Transfered Successfully ");
 
         } catch (Exception e) {
 
             if (con != null) {
-                con.rollback(); // ❌ Undo everything
+                con.rollback(); 
             }
 
             System.out.println("Sorry your Transaction is failed");
